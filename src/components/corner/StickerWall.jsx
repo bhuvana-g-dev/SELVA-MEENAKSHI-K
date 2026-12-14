@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { memoryCards } from "../../data/memoryBoard";
+import CoupleGameModal from "./CoupleGameModal";
 
 // ── Animated waveform bars that pulse when audio is playing ──────────────────
 function WaveformBars({ playing, color = "#E17497" }) {
@@ -868,7 +869,10 @@ export default function StickerWall() {
 
       {/* Modal overlay */}
       <AnimatePresence>
-        {openCard && (
+        {openCard && openCard.type === "game" && (
+          <CoupleGameModal key={openCard.id} card={openCard} onClose={handleClose} />
+        )}
+        {openCard && openCard.type !== "game" && (
           <MemoryModal key={openCard.id} card={openCard} onClose={handleClose} />
         )}
       </AnimatePresence>
