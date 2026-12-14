@@ -32,9 +32,12 @@ export const memoryCards = [
     borderColor: "rgba(244, 169, 0, 0.35)",
     badgeColor: "#F4A900",
     badgeLabel: "SUNFLOWER",
-    // ▼ Drop a song at public/audio/sunflower-song.mp3  (optional — plays if present)
-    src: "/audio/sunflower-song.mp3",
-    artistLabel: "always turning towards you ☀️",
+    // ▼ Shown one by one when she taps a sunflower in the 3D garden. Edit freely.
+    gardenMessages: [
+      "you're my sunflower 🌻",
+      "always turning towards you ☀️",
+      "you make ordinary days golden ✨",
+    ],
   },
 
   {
